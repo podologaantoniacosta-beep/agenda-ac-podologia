@@ -1,0 +1,233 @@
+
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AC Podologia e Estética</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#f5f0e8;color:#39352f;font-family:Arial,sans-serif}
+
+header{background:#526b48;color:white;text-align:center;padding:30px 15px}
+
+header h1{font-size:25px;margin:0 0 8px}
+
+header p{margin:0}
+
+main{max-width:520px;margin:22px auto;padding:20px}
+
+.card{background:white;border-radius:18px;padding:22px;box-shadow:0 3px 15px #0001}
+
+h2{color:#526b48;text-align:center}
+
+label{display:block;font-weight:bold;margin:17px 0 7px}
+
+input,select{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:16px;background:white}
+
+button{width:100%;padding:16px;border:0;border-radius:10px;background:#526b48;color:white;font-size:17px;font-weight:bold;margin-top:22px}
+
+.info{text-align:center;color:#70695f;line-height:1.6}
+
+.price{text-align:center;font-size:23px;color:#526b48;font-weight:bold}
+
+footer{text-align:center;padding:20px;font-size:13px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>AC PODologia e Estética Avançada</h1>
+
+<p>Seu cuidado começa aqui!</p>
+
+</header>
+
+<main>
+
+<div class="card">
+
+<h2>Agende seu atendimento</h2>
+
+<p class="info">Escolha seu serviço, profissional, data e horário.</p>
+
+<form id="agenda">
+
+<label>Serviço</label>
+
+<select id="servico" required>
+
+<option value="Podologia preventiva">Podologia preventiva</option>
+
+</select>
+
+<p class="price">R$ 130,00</p>
+
+<p class="info">Duração: 45 minutos</p>
+
+<label>Profissional</label>
+
+<select id="profissional" required>
+
+<option value="">Selecione</option>
+
+<option>Antonia Costa</option>
+
+<option>Elizangela</option>
+
+</select>
+
+<label>Nome completo</label>
+
+<input id="nome" required placeholder="Seu nome">
+
+<label>WhatsApp</label>
+
+<input id="telefone" type="tel" required placeholder="Seu telefone">
+
+<label>Data do atendimento</label>
+
+<input id="data" type="date" required>
+
+<label>Horário disponível</label>
+
+<select id="horario" required>
+
+<option value="">Escolha primeiro a data</option>
+
+</select>
+
+<button type="submit">Solicitar agendamento pelo WhatsApp</button>
+
+</form>
+
+</div>
+
+<p class="info">
+
+📍 Shopping Itaipú Multcenter, sala 339<br>
+
+Estrada Francisco da Cruz Nunes, 6501<br>
+
+WhatsApp: (21) 99991-5498
+
+</p>
+
+</main>
+
+<footer>AC Podologia e Estética Avançada © 2026</footer>
+
+<script>
+
+const data = document.getElementById("data");
+
+const horario = document.getElementById("horario");
+
+function hojeLocal(){
+
+ const d=new Date();
+
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000)
+
+ .toISOString().split("T")[0];
+
+}
+
+data.min=hojeLocal();
+
+data.addEventListener("change",()=>{
+
+ horario.innerHTML='<option value="">Selecione o horário</option>';
+
+ if(!data.value)return;
+
+ const dia=new Date(data.value+"T12:00:00").getDay();
+
+ if(dia===0){
+
+ horario.innerHTML='<option value="">Não atendemos aos domingos</option>';
+
+ return;
+
+ }
+
+ for(let minutos=540;minutos<=1080;minutos+=45){
+
+  const h=String(Math.floor(minutos/60)).padStart(2,"0");
+
+  const m=String(minutos%60).padStart(2,"0");
+
+  const hora=h+":"+m;
+
+  const op=document.createElement("option");
+
+  op.value=hora;
+
+  op.textContent=hora;
+
+  horario.appendChild(op);
+
+ }
+
+});
+
+document.getElementById("agenda").addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const nome=document.getElementById("nome").value;
+
+ const telefone=document.getElementById("telefone").value;
+
+ const profissional=document.getElementById("profissional").value;
+
+ const servico=document.getElementById("servico").value;
+
+ const dia=data.value;
+
+ const hora=horario.value;
+
+ if(!hora)return;
+
+ const mensagem=
+
+ "Olá! Gostaria de solicitar um agendamento na AC Podologia e Estética Avançada.%0A%0A"+
+
+ "Nome: "+nome+"%0A"+
+
+ "Telefone: "+telefone+"%0A"+
+
+ "Serviço: "+servico+"%0A"+
+
+ "Profissional: "+profissional+"%0A"+
+
+ "Data: "+dia+"%0A"+
+
+ "Horário: "+hora+"%0A"+
+
+ "Valor: R$ 130,00";
+
+ window.open("https://wa.me/5521999915498?text="+
+
+ encodeURIComponent(mensagem)," _blank");
+
+});
+
+</script>
+
+</body>
+
+</html>
